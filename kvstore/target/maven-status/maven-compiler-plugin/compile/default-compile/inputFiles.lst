@@ -1,0 +1,10 @@
+/home/paultulliez/Documents/3A/cloud/cloud-computing-infrastructures/kvstore/src/main/java/org/example/kvstore/StoreManager.java
+/home/paultulliez/Documents/3A/cloud/cloud-computing-infrastructures/kvstore/src/main/java/org/example/kvstore/cmd/Get.java
+/home/paultulliez/Documents/3A/cloud/cloud-computing-infrastructures/kvstore/src/main/java/org/example/kvstore/cmd/Reply.java
+/home/paultulliez/Documents/3A/cloud/cloud-computing-infrastructures/kvstore/src/main/java/org/example/kvstore/StoreImpl.java
+/home/paultulliez/Documents/3A/cloud/cloud-computing-infrastructures/kvstore/src/main/java/org/example/kvstore/Store.java
+/home/paultulliez/Documents/3A/cloud/cloud-computing-infrastructures/kvstore/src/main/java/org/example/kvstore/cmd/Command.java
+/home/paultulliez/Documents/3A/cloud/cloud-computing-infrastructures/kvstore/src/main/java/org/example/kvstore/distribution/Strategy.java
+/home/paultulliez/Documents/3A/cloud/cloud-computing-infrastructures/kvstore/src/main/java/org/example/kvstore/cmd/CommandFactory.java
+/home/paultulliez/Documents/3A/cloud/cloud-computing-infrastructures/kvstore/src/main/java/org/example/kvstore/cmd/Put.java
+/home/paultulliez/Documents/3A/cloud/cloud-computing-infrastructures/kvstore/src/main/java/org/example/kvstore/distribution/ConsistentHash.java

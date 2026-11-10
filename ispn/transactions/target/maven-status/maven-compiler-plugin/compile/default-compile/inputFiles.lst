@@ -1,0 +1,6 @@
+/home/paultulliez/Documents/3A/cloud/cloud-computing-infrastructures/ispn/transactions/src/main/java/eu/tsp/transactions/Account.java
+/home/paultulliez/Documents/3A/cloud/cloud-computing-infrastructures/ispn/transactions/src/main/java/eu/tsp/transactions/Bank.java
+/home/paultulliez/Documents/3A/cloud/cloud-computing-infrastructures/ispn/transactions/src/main/java/eu/tsp/transactions/BankFactory.java
+/home/paultulliez/Documents/3A/cloud/cloud-computing-infrastructures/ispn/transactions/src/main/java/eu/tsp/transactions/Server.java
+/home/paultulliez/Documents/3A/cloud/cloud-computing-infrastructures/ispn/transactions/src/main/java/eu/tsp/transactions/base/BaseBank.java
+/home/paultulliez/Documents/3A/cloud/cloud-computing-infrastructures/ispn/transactions/src/main/java/eu/tsp/transactions/distributed/DistributedBank.java

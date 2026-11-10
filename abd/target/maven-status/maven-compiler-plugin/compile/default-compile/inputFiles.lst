@@ -1,0 +1,10 @@
+/home/paultulliez/Documents/3A/cloud/cloud-computing-infrastructures/abd/src/main/java/org/example/abd/cmd/CommandFactory.java
+/home/paultulliez/Documents/3A/cloud/cloud-computing-infrastructures/abd/src/main/java/org/example/abd/Manager.java
+/home/paultulliez/Documents/3A/cloud/cloud-computing-infrastructures/abd/src/main/java/org/example/abd/Register.java
+/home/paultulliez/Documents/3A/cloud/cloud-computing-infrastructures/abd/src/main/java/org/example/abd/cmd/Command.java
+/home/paultulliez/Documents/3A/cloud/cloud-computing-infrastructures/abd/src/main/java/org/example/abd/quorum/Majority.java
+/home/paultulliez/Documents/3A/cloud/cloud-computing-infrastructures/abd/src/main/java/org/example/abd/cmd/ReadRequest.java
+/home/paultulliez/Documents/3A/cloud/cloud-computing-infrastructures/abd/src/main/java/org/example/abd/RegisterImpl.java
+/home/paultulliez/Documents/3A/cloud/cloud-computing-infrastructures/abd/src/main/java/org/example/abd/cmd/WriteRequest.java
+/home/paultulliez/Documents/3A/cloud/cloud-computing-infrastructures/abd/src/main/java/org/example/abd/cmd/WriteReply.java
+/home/paultulliez/Documents/3A/cloud/cloud-computing-infrastructures/abd/src/main/java/org/example/abd/cmd/ReadReply.java
