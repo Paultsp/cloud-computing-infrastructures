@@ -63,7 +63,7 @@ public class StoreTest {
         StoreImpl<Integer, Integer> s1 = (StoreImpl<Integer, Integer>) manager.newStore("store1");
         StoreImpl<Integer, Integer> s2 = (StoreImpl<Integer, Integer>) manager.newStore("store2");
         StoreImpl<Integer, Integer> s3 = (StoreImpl<Integer, Integer>) manager.newStore("store3");
-        waitUntil(() -> true, 500); // let the 3-node view settle everywhere
+        waitUntil(() -> true, 500);
 
         while (expected.size() < N) {
             int k = rand.nextInt();
@@ -72,7 +72,6 @@ public class StoreTest {
         }
         Assert.assertEquals(N, s1.localSize() + s2.localSize() + s3.localSize());
 
-        // A new node joins: the existing nodes hand over the keys it is now in charge of.
         StoreImpl<Integer, Integer> s4 = (StoreImpl<Integer, Integer>) manager.newStore("store4");
         boolean migrated = waitUntil(() ->
                 s4.localSize() > 0
@@ -110,7 +109,6 @@ public class StoreTest {
                 NODES, movedConsistent, NKEYS, movedRoundRobin, NKEYS);
         Assert.assertTrue(movedConsistent < movedRoundRobin);
 
-        // With consistent hashing, pairs only ever move to the new node.
         Strategy c1 = new ConsistentHash(viewBefore);
         Strategy c2 = new ConsistentHash(viewAfter);
         for (int k : keys) {
