@@ -1,0 +1,140 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{graphicx,xcolor,booktabs,hyperref}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{0pt}
+
+% Valeur ou texte à remplacer par une mesure réelle (apparaît en rouge).
+\newcommand{\TODO}[1]{\textcolor{red}{[\,#1\,]}}
+% Figure si le fichier existe, sinon un cadre vide de même taille.
+\newcommand{\fig}[2]{\IfFileExists{#1}{\includegraphics[width=#2]{#1}}%
+  {\fbox{\parbox[c][3.4cm][c]{#2}{\centering\TODO{\detokenize{#1}}}}}}
+\newcommand{\Q}[1]{\textbf{Q#1.}}
+
+\title{\vspace{-1.2cm}TP Scaling horizontal d'un service web : Pdfmagic}
+\author{\TODO{Nom Prénom} -- CSC5004}
+\date{\vspace{-1cm}}
+
+\begin{document}
+\maketitle
+
+\textbf{Environnement.} \TODO{minikube / cluster managé, nombre de nœuds, CPU et RAM par nœud, version de Kubernetes}.
+Charge : \texttt{client.sh} (image JPEG aléatoire 640$\times$480 envoyée en POST).
+Les latences sont celles de \texttt{time} autour de \texttt{request.sh}, donc elles incluent la génération locale de l'image
+en plus du temps de service ; elles sont comparables entre elles, mais pas égales au temps de service seul.
+Statistiques calculées par \texttt{analyze.py} (percentiles par interpolation linéaire ; débit = nombre de requêtes / durée du client le plus lent).
+
+\section*{1. Le service et son conteneur}
+
+\Q{1} Le fichier JPEG reçu est écrit dans \texttt{/tmp/<uuid>.jpg} (\texttt{filesdir = '/tmp'}, ligne 8 de \texttt{pdfmagic.py}),
+donc dans le système de fichiers du conteneur, et supprimé dans le bloc \texttt{finally}.
+
+\Q{2} Le Dockerfile part de \texttt{python:3.10-bookworm}, installe \texttt{web.py} et \texttt{delegator.py} avec \texttt{pip},
+copie \texttt{pdfmagic.py}, déclare \texttt{EXPOSE 8080} et \texttt{STOPSIGNAL SIGINT}, et lance \texttt{python pdfmagic.py}
+(web.py écoute sur 8080 par défaut).
+\texttt{STOPSIGNAL SIGINT} est nécessaire car le processus Python est le PID~1 du conteneur : sans gestionnaire explicite,
+le noyau ignore \texttt{SIGTERM} pour PID~1, et Kubernetes attendrait 30~s (délai de grâce) avant d'envoyer \texttt{SIGKILL}.
+\TODO{si \texttt{convert} refuse d'écrire du PDF (politique ImageMagick), indiquer le correctif appliqué}.
+
+\Q{3} \TODO{confirmer que le PDF obtenu s'ouvre}. Le PDF est écrit par \texttt{convert} dans \texttt{/tmp/<uuid>.pdf}
+sur le disque du conteneur, relu intégralement en mémoire (\texttt{open(...).read()}) puis supprimé ; c'est la copie en mémoire qui est renvoyée.
+
+\section*{2. Publication et déploiement}
+
+\Q{4} Image publiée : \TODO{\texttt{user/pdfmagic:latest}} sur Docker Hub ; \texttt{image:} modifiée dans \texttt{pdfmagic.yml},
+pod \texttt{Running} (\texttt{kubectl get pod}), exposé par un service \TODO{LoadBalancer / NodePort} ; accès extérieur vérifié : \TODO{oui/non, comment}.
+
+\section*{3. Évaluation d'un seul pod}
+
+\Q{5} Un client, \TODO{N} requêtes séquentielles (pod seul, \texttt{requests.cpu = 0.1}, sans limite) :
+voir ligne « 1 client » du tableau~\ref{tab}. \TODO{commenter la variabilité : la distribution est-elle étroite ? y a-t-il un premier appel plus lent ?}
+Sans concurrence, le débit vaut approximativement $1/\mathrm{latence\ moyenne}$.
+
+\Q{6} Avec 10 clients $\times$ 100 images (\texttt{parallel.sh <hôte> 100 10} : attention, le script prend d'abord le nombre d'appels, puis le nombre de clients, contrairement à ce que dit l'énoncé),
+\TODO{latence moyenne, p95, p99, débit : tableau~\ref{tab}}.
+\TODO{Observation attendue à confirmer : la latence moyenne augmente environ proportionnellement au nombre de clients actifs, alors que le débit plafonne.}
+Interprétation (file FIFO) : la conversion est limitée par le CPU. Une requête qui arrive attend d'abord que celles qui la précèdent aient obtenu le CPU ;
+son temps de réponse est donc temps d'attente + temps de service, et l'attente croît avec la longueur de la file.
+Le débit est borné par le CPU disponible, pas par le nombre de clients. \TODO{si aucune dégradation (nœud à nombreux cœurs) : limite \texttt{cpu: 0.5} ajoutée et nouvelle mesure}.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Configuration & moyenne (s) & p95 (s) & p99 (s) & débit (req/s)\\
+\midrule
+Q5 : 1 pod, 1 client & \TODO{} & \TODO{} & \TODO{} & \TODO{}\\
+Q6 : 1 pod, 10 clients & \TODO{} & \TODO{} & \TODO{} & \TODO{}\\
+Q7 : 3 réplicas, 10 clients & \TODO{} & \TODO{} & \TODO{} & \TODO{}\\
+Q9 : \TODO{configuration retenue}, 10 clients & \TODO{} & \TODO{} & \TODO{} & \TODO{}\\
+Q11 : 3 réplicas, limite 0.1, 10 clients & \TODO{} & \TODO{} & \TODO{} & \TODO{}\\
+Q12 : 3 réplicas Guaranteed, 10 clients & \TODO{} & \TODO{} & \TODO{} & \TODO{}\\
+\bottomrule
+\end{tabular}
+\caption{Latences et débit mesurés (100 requêtes par client).}\label{tab}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\fig{fig_q5_hist.pdf}{0.31\textwidth}\hfill
+\fig{fig_q6_hist.pdf}{0.31\textwidth}\hfill
+\fig{fig_q7_hist.pdf}{0.31\textwidth}
+\caption{Distribution des latences : Q5 (1 client), Q6 (10 clients, 1 pod), Q7 (10 clients, 3 réplicas).}\label{fig}
+\end{figure}
+
+\section*{4. Passage à l'échelle}
+
+\Q{7} \texttt{deployment.yml} utilise mon image avec \texttt{replicas: 3}, devant un service \texttt{LoadBalancer} (anciens pod et service supprimés).
+Résultat : figure~\ref{fig} et tableau~\ref{tab}. \TODO{La latence a-t-elle baissé ? De combien ? Satisfaisant ? Pourquoi (ou pourquoi pas) ?}
+
+\Q{8} Placement (\texttt{kubectl get pods -o wide}) : \TODO{coller le résultat, réplicas répartis ou regroupés}.
+Le scheduler procède en deux temps. \emph{Filter} : il écarte les nœuds qui ne peuvent pas accueillir le pod ;
+ici chaque réplica demande 0,1~CPU, ce qui tient sur tous les nœuds, donc aucun n'est écarté.
+\emph{Score} : il classe les nœuds restants ; avec les plugins par défaut, les nœuds les moins chargés (ressources \emph{demandées}) sont favorisés,
+et le plugin de répartition par topologie (\texttt{PodTopologySpread}) favorise les nœuds qui portent moins de pods du même Deployment ;
+d'où une répartition sur des nœuds différents \TODO{à vérifier sur votre cluster}.
+Sur un seul nœud (minikube), tout atterrit nécessairement au même endroit.
+Si tous les réplicas se trouvent sur le même nœud, ils se partagent ses cœurs : le service ne gagne que le parallélisme restant sur ce nœud,
+et la latence reste proche du cas à un pod dès que le CPU du nœud est saturé. Les requêtes (0,1~CPU) ne garantissent rien à l'exécution : le scheduler ne regarde que les requêtes, pas la charge réelle.
+
+\Q{9} \TODO{Résultats de l'étude de pod unique (par exemple requests.cpu = 0,1 / 0,5 / 1 / 2) et de la combinaison choisie ; comparer à 3 réplicas}.
+Raisonnement à vérifier avec les mesures : chaque requête lance un sous-processus \texttt{convert} et fait des E/S sur \texttt{/tmp} ;
+le travail est donc limité par le CPU, et il passe à l'échelle autant que le nombre de cœurs disponibles, quelle que soit la façon de les ajouter.
+Ajouter des réplicas ne sert que s'ils obtiennent des cœurs supplémentaires, c'est-à-dire sur des nœuds différents.
+Le problème sous-jacent de l'implémentation est que la conversion s'exécute de façon synchrone dans le chemin de la requête
+(sous-processus par requête, serveur de développement web.py) : le service ne peut ni absorber un pic, ni accélérer une requête, sans CPU en plus.
+\TODO{Compromis retenu et sa latence}.
+
+\section*{5. Requêtes, limites et classes de QoS}
+
+\Q{10} Le pod demande 0,1~CPU et n'a aucune limite : classe \textbf{Burstable} (ni Guaranteed, qui exige requêtes = limites pour tous les conteneurs et toutes les ressources, ni BestEffort).
+\TODO{sortie de \texttt{kubectl get pod ... -o jsonpath='\{.status.qosClass\}'}}.
+Sans limite, le conteneur peut utiliser tous les cœurs du nœud qui sont libres ; la requête ne sert qu'à placer le pod et à pondérer le partage du CPU en cas de contention.
+
+\Q{11} Avec \texttt{limits.cpu = 0.1}, le noyau applique un quota CFS : 10~ms de CPU par période de 100~ms, au-delà le conteneur est gelé (\emph{throttling}).
+\TODO{latences mesurées, comparées à Q7}. Attendu : une forte hausse de la latence, car un conteneur qui pouvait utiliser plusieurs cœurs est maintenant plafonné à un dixième de cœur,
+et les clients concurrents s'accumulent dans la file.
+
+\Q{12} Pods Guaranteed : \texttt{requests = limits} pour le CPU et la mémoire, avec \TODO{cpu: X, memory: Y} (valeurs choisies parce que \TODO{justification à partir de Q7/Q9}).
+Classe vérifiée : \TODO{Guaranteed}. Latence : \TODO{comparable à Q7 ?}.
+En production, un pod Guaranteed est préféré parce que ses ressources sont réservées (le scheduler les compte exactement), que ses performances sont prévisibles (pas de voisin bruyant au-delà de son quota), et qu'il est évincé en dernier en cas de pression mémoire.
+
+\textbf{[Opt]} \TODO{à traiter si le temps le permet : état du pod après un \texttt{OOMKilled}, \texttt{kubectl describe pod}}.
+
+\section*{6. Charge générée depuis le cluster}
+
+\Q{13} Le script \texttt{client.sh} est transformé en \emph{Job} (\TODO{lien vers le fichier YAML}) avec \texttt{parallelism: 50} et \texttt{completions: 50}, ciblant le service par son nom DNS interne.
+Latence au cours du temps : figure~\ref{fig13}. \TODO{observation}.
+Avantage des Jobs : la charge est générée dans le cluster, donc sans la latence ni la bande passante du poste du client, et sans que le poste lui-même ne devienne le goulot d'étranglement ;
+elle est reproductible, déclarative et peut être répétée ou mise à l'échelle simplement (changer \texttt{parallelism}).
+
+\begin{figure}[h]
+\centering
+\fig{fig_q13_time.pdf}{0.48\textwidth}
+\caption{Latence au cours du temps, 50 clients lancés par un Job.}\label{fig13}
+\end{figure}
+
+\end{document}
