@@ -1,5 +1,5 @@
-org/example/kvstore/Store.class
 org/example/kvstore/cmd/CommandFactory.class
+org/example/kvstore/Store.class
 org/example/kvstore/cmd/Reply.class
 org/example/kvstore/cmd/Get.class
 org/example/kvstore/cmd/Command.class
