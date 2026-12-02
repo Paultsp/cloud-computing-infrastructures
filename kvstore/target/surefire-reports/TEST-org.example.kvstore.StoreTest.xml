@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="org.example.kvstore.StoreTest" time="7.39" tests="4" errors="0" skipped="0" failures="0">
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="org.example.kvstore.StoreTest" time="7.349" tests="4" errors="0" skipped="0" failures="0">
   <properties>
     <property name="java.specification.version" value="25"/>
     <property name="sun.jnu.encoding" value="UTF-8"/>
@@ -12,7 +12,7 @@
     <property name="sun.java.launcher" value="SUN_STANDARD"/>
     <property name="user.country" value="FR"/>
     <property name="sun.boot.library.path" value="/opt/homebrew/Cellar/openjdk/25.0.2/libexec/openjdk.jdk/Contents/Home/lib"/>
-    <property name="sun.java.command" value="/Users/lizifan/ASR/CSC5004/cloud-computing-infrastructures/kvstore/target/surefire/surefirebooter-20261202160920257_3.jar /Users/lizifan/ASR/CSC5004/cloud-computing-infrastructures/kvstore/target/surefire 2026-12-02T16-09-20_204-jvmRun1 surefire-20261202160920257_1tmp surefire_0-20261202160920257_2tmp"/>
+    <property name="sun.java.command" value="/Users/lizifan/ASR/CSC5004/cloud-computing-infrastructures/kvstore/target/surefire/surefirebooter-20261202160929210_3.jar /Users/lizifan/ASR/CSC5004/cloud-computing-infrastructures/kvstore/target/surefire 2026-12-02T16-09-29_157-jvmRun1 surefire-20261202160929210_1tmp surefire_0-20261202160929210_2tmp"/>
     <property name="http.nonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
     <property name="jdk.debug" value="release"/>
     <property name="surefire.test.class.path" value="/Users/lizifan/ASR/CSC5004/cloud-computing-infrastructures/kvstore/target/test-classes:/Users/lizifan/ASR/CSC5004/cloud-computing-infrastructures/kvstore/target/classes:/Users/lizifan/.m2/repository/org/jgroups/jgroups/3.6.14.Final/jgroups-3.6.14.Final.jar:/Users/lizifan/.m2/repository/com/sparkjava/spark-core/2.5/spark-core-2.5.jar:/Users/lizifan/.m2/repository/org/slf4j/slf4j-api/1.7.13/slf4j-api-1.7.13.jar:/Users/lizifan/.m2/repository/org/eclipse/jetty/jetty-server/9.3.6.v20151106/jetty-server-9.3.6.v20151106.jar:/Users/lizifan/.m2/repository/javax/servlet/javax.servlet-api/3.1.0/javax.servlet-api-3.1.0.jar:/Users/lizifan/.m2/repository/org/eclipse/jetty/jetty-http/9.3.6.v20151106/jetty-http-9.3.6.v20151106.jar:/Users/lizifan/.m2/repository/org/eclipse/jetty/jetty-util/9.3.6.v20151106/jetty-util-9.3.6.v20151106.jar:/Users/lizifan/.m2/repository/org/eclipse/jetty/jetty-io/9.3.6.v20151106/jetty-io-9.3.6.v20151106.jar:/Users/lizifan/.m2/repository/org/eclipse/jetty/jetty-webapp/9.3.6.v20151106/jetty-webapp-9.3.6.v20151106.jar:/Users/lizifan/.m2/repository/org/eclipse/jetty/jetty-xml/9.3.6.v20151106/jetty-xml-9.3.6.v20151106.jar:/Users/lizifan/.m2/repository/org/eclipse/jetty/jetty-servlet/9.3.6.v20151106/jetty-servlet-9.3.6.v20151106.jar:/Users/lizifan/.m2/repository/org/eclipse/jetty/jetty-security/9.3.6.v20151106/jetty-security-9.3.6.v20151106.jar:/Users/lizifan/.m2/repository/org/eclipse/jetty/websocket/websocket-server/9.3.6.v20151106/websocket-server-9.3.6.v20151106.jar:/Users/lizifan/.m2/repository/org/eclipse/jetty/websocket/websocket-common/9.3.6.v20151106/websocket-common-9.3.6.v20151106.jar:/Users/lizifan/.m2/repository/org/eclipse/jetty/websocket/websocket-client/9.3.6.v20151106/websocket-client-9.3.6.v20151106.jar:/Users/lizifan/.m2/repository/org/eclipse/jetty/websocket/websocket-servlet/9.3.6.v20151106/websocket-servlet-9.3.6.v20151106.jar:/Users/lizifan/.m2/repository/org/eclipse/jetty/websocket/websocket-api/9.3.6.v20151106/websocket-api-9.3.6.v20151106.jar:/Users/lizifan/.m2/repository/junit/junit/4.10/junit-4.10.jar:/Users/lizifan/.m2/repository/org/hamcrest/hamcrest-core/1.1/hamcrest-core-1.1.jar:"/>
@@ -29,7 +29,7 @@
     <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
     <property name="java.specification.name" value="Java Platform API Specification"/>
     <property name="apple.awt.application.name" value="ForkedBooter"/>
-    <property name="surefire.real.class.path" value="/Users/lizifan/ASR/CSC5004/cloud-computing-infrastructures/kvstore/target/surefire/surefirebooter-20261202160920257_3.jar"/>
+    <property name="surefire.real.class.path" value="/Users/lizifan/ASR/CSC5004/cloud-computing-infrastructures/kvstore/target/surefire/surefirebooter-20261202160929210_3.jar"/>
     <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
     <property name="ftp.nonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
     <property name="java.runtime.version" value="25.0.2"/>
@@ -61,65 +61,65 @@
     <property name="java.class.version" value="69.0"/>
     <property name="argLine" value="-Djava.net.preferIPv4Stack=true"/>
   </properties>
-  <testcase name="strategyComparison" classname="org.example.kvstore.StoreTest" time="0.047">
-    <system-out><![CDATA[Adding 1 node to 10: consistent hashing moved 396/10000 pairs, round-robin moved 9104/10000
-]]></system-out>
-  </testcase>
-  <testcase name="baseOperations" classname="org.example.kvstore.StoreTest" time="2.159">
+  <testcase name="baseOperations" classname="org.example.kvstore.StoreTest" time="2.209">
     <system-out><![CDATA[
 -------------------------------------------------------------------
-GMS: address=lizifandeMacBook-Air-14304, cluster=kvstore, physical address=192.168.2.1:64832
+GMS: address=lizifandeMacBook-Air-53279, cluster=kvstore, physical address=192.168.2.1:55282
 -------------------------------------------------------------------
 ]]></system-out>
   </testcase>
-  <testcase name="multipleStores" classname="org.example.kvstore.StoreTest" time="2.481">
+  <testcase name="multipleStores" classname="org.example.kvstore.StoreTest" time="2.57">
     <system-out><![CDATA[
 -------------------------------------------------------------------
-GMS: address=lizifandeMacBook-Air-56758, cluster=kvstore, physical address=192.168.2.1:52284
+GMS: address=lizifandeMacBook-Air-57638, cluster=kvstore, physical address=192.168.2.1:55234
 -------------------------------------------------------------------
 
 -------------------------------------------------------------------
-GMS: address=lizifandeMacBook-Air-34861, cluster=kvstore, physical address=192.168.2.1:52021
+GMS: address=lizifandeMacBook-Air-6851, cluster=kvstore, physical address=192.168.2.1:60977
 -------------------------------------------------------------------
 
 -------------------------------------------------------------------
-GMS: address=lizifandeMacBook-Air-62152, cluster=kvstore, physical address=192.168.2.1:59873
+GMS: address=lizifandeMacBook-Air-51486, cluster=kvstore, physical address=192.168.2.1:56869
 -------------------------------------------------------------------
 ]]></system-out>
-    <system-err><![CDATA[déc. 02, 2026 4:09:25 PM org.jgroups.util.SuppressLog log
-AVERTISSEMENT: JGRP000034: lizifandeMacBook-Air-56758: failure sending message to /192.168.2.1: java.net.SocketException: Socket closed
-déc. 02, 2026 4:09:25 PM org.jgroups.util.SuppressLog log
-AVERTISSEMENT: JGRP000034: lizifandeMacBook-Air-34861: failure sending message to /192.168.2.1: java.net.SocketException: Socket closed
-déc. 02, 2026 4:09:25 PM org.jgroups.util.SuppressLog log
-AVERTISSEMENT: JGRP000034: lizifandeMacBook-Air-62152: failure sending message to /192.168.2.1: java.net.SocketException: Socket closed
+    <system-err><![CDATA[déc. 02, 2026 4:09:34 PM org.jgroups.util.SuppressLog log
+AVERTISSEMENT: JGRP000034: lizifandeMacBook-Air-57638: failure sending message to /192.168.2.1: java.net.SocketException: Socket closed
+déc. 02, 2026 4:09:34 PM org.jgroups.util.SuppressLog log
+AVERTISSEMENT: JGRP000034: lizifandeMacBook-Air-6851: failure sending message to /192.168.2.1: java.net.SocketException: Socket closed
+déc. 02, 2026 4:09:34 PM org.jgroups.util.SuppressLog log
+AVERTISSEMENT: JGRP000034: lizifandeMacBook-Air-51486: failure sending message to /192.168.2.1: java.net.SocketException: Socket closed
 ]]></system-err>
   </testcase>
-  <testcase name="dataMigration" classname="org.example.kvstore.StoreTest" time="2.688">
+  <testcase name="dataMigration" classname="org.example.kvstore.StoreTest" time="2.539">
     <system-out><![CDATA[
 -------------------------------------------------------------------
-GMS: address=lizifandeMacBook-Air-6074, cluster=kvstore, physical address=192.168.2.1:53881
+GMS: address=lizifandeMacBook-Air-64990, cluster=kvstore, physical address=192.168.2.1:63531
 -------------------------------------------------------------------
 
 -------------------------------------------------------------------
-GMS: address=lizifandeMacBook-Air-55317, cluster=kvstore, physical address=192.168.2.1:62428
+GMS: address=lizifandeMacBook-Air-55029, cluster=kvstore, physical address=192.168.2.1:50425
 -------------------------------------------------------------------
 
 -------------------------------------------------------------------
-GMS: address=lizifandeMacBook-Air-26575, cluster=kvstore, physical address=192.168.2.1:58201
+GMS: address=lizifandeMacBook-Air-42657, cluster=kvstore, physical address=192.168.2.1:57778
 -------------------------------------------------------------------
 
 -------------------------------------------------------------------
-GMS: address=lizifandeMacBook-Air-8366, cluster=kvstore, physical address=192.168.2.1:52614
+GMS: address=lizifandeMacBook-Air-55702, cluster=kvstore, physical address=192.168.2.1:59445
 -------------------------------------------------------------------
 ]]></system-out>
-    <system-err><![CDATA[déc. 02, 2026 4:09:27 PM org.jgroups.util.SuppressLog log
-AVERTISSEMENT: JGRP000034: lizifandeMacBook-Air-6074: failure sending message to /192.168.2.1: java.net.SocketException: Socket closed
-déc. 02, 2026 4:09:27 PM org.jgroups.util.SuppressLog log
-AVERTISSEMENT: JGRP000034: lizifandeMacBook-Air-55317: failure sending message to /192.168.2.1: java.net.SocketException: Socket closed
-déc. 02, 2026 4:09:27 PM org.jgroups.util.SuppressLog log
-AVERTISSEMENT: JGRP000034: lizifandeMacBook-Air-26575: failure sending message to /192.168.2.1: java.net.SocketException: Socket closed
-déc. 02, 2026 4:09:27 PM org.jgroups.util.SuppressLog log
-AVERTISSEMENT: JGRP000034: lizifandeMacBook-Air-8366: failure sending message to /192.168.2.1: java.net.SocketException: Socket closed
+    <system-err><![CDATA[déc. 02, 2026 4:09:36 PM org.jgroups.util.SuppressLog log
+AVERTISSEMENT: JGRP000034: lizifandeMacBook-Air-64990: failure sending message to /192.168.2.1: java.net.SocketException: Socket closed
+déc. 02, 2026 4:09:36 PM org.jgroups.util.SuppressLog log
+AVERTISSEMENT: JGRP000034: lizifandeMacBook-Air-55029: failure sending message to /192.168.2.1: java.net.SocketException: Socket closed
+déc. 02, 2026 4:09:36 PM org.jgroups.util.SuppressLog log
+AVERTISSEMENT: JGRP000034: lizifandeMacBook-Air-42657: failure sending message to /192.168.2.1: java.net.SocketException: Socket closed
+déc. 02, 2026 4:09:36 PM org.jgroups.util.SuppressLog log
+AVERTISSEMENT: JGRP000034: lizifandeMacBook-Air-55702: failure sending message to /192.168.2.1: java.net.SocketException: Socket closed
 ]]></system-err>
+  </testcase>
+  <testcase name="strategyComparison" classname="org.example.kvstore.StoreTest" time="0.01">
+    <system-out><![CDATA[Adding 1 node to 10: consistent hashing moved 1126/10000 pairs, round-robin moved 9104/10000
+]]></system-out>
   </testcase>
 </testsuite>
