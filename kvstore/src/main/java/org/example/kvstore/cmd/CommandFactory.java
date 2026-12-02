@@ -14,4 +14,8 @@ public class CommandFactory<K,V> {
         return new Reply<>(k, v);
     }
 
+    public Migrate<K,V> newMigrateCmd(java.util.Map<K,V> entries){
+        return new Migrate<>(entries);
+    }
+
 }
