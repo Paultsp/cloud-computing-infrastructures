@@ -24,7 +24,6 @@ import java.util.concurrent.Executors;
 
 public class StoreImpl<K,V> extends ReceiverAdapter implements Store<K,V>{
 
-    // All stores join the same cluster, whatever their name.
     private static final String CLUSTER = "kvstore";
 
     private String name;
@@ -63,10 +62,6 @@ public class StoreImpl<K,V> extends ReceiverAdapter implements Store<K,V>{
         }
     }
 
-    /**
-     * Pushes to their new owner the pairs this node is no longer in charge of.
-     * Client accesses are assumed to be stopped during the migration.
-     */
     private void migrate(Strategy next) {
         Address self = channel.getAddress();
         Map<Address,Map<K,V>> outgoing = new HashMap<>();
@@ -82,7 +77,6 @@ public class StoreImpl<K,V> extends ReceiverAdapter implements Store<K,V>{
         }
     }
 
-    /** Number of pairs stored at this node. */
     public int localSize() {
         return data.size();
     }
@@ -103,10 +97,6 @@ public class StoreImpl<K,V> extends ReceiverAdapter implements Store<K,V>{
         return execute(factory.newPutCmd(k, v));
     }
 
-    /**
-     * Executes a command locally if this node is in charge of the key,
-     * otherwise forwards it to the owner and waits for its reply.
-     */
     private synchronized V execute(Command<K,V> cmd) {
         Address dst = strategy.lookup(cmd.getKey());
         if (dst.equals(channel.getAddress())) {

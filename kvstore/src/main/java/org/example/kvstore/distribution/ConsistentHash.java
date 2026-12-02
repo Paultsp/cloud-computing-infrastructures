@@ -7,11 +7,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.TreeSet;
 
-/**
- * Consistent hashing over a ring of 2^32 positions.
- * Each node sits at the position given by the hash code of its (UUID) address.
- * A key is stored by the first node found clockwise from the key's position.
- */
+
 public class ConsistentHash implements Strategy{
 
     private TreeSet<Integer> ring;
@@ -34,12 +30,11 @@ public class ConsistentHash implements Strategy{
         }
         Integer pos = ring.ceiling(spread(key.hashCode()));
         if (pos == null) {
-            pos = ring.first(); // wrap around the ring
+            pos = ring.first();
         }
         return addresses.get(pos);
     }
 
-    // Small keys (e.g., integers) would otherwise all land on the same arc of the ring.
     private static int spread(int h) {
         h ^= (h >>> 16);
         h *= 0x85ebca6b;
