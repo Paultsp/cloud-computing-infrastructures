@@ -2,9 +2,11 @@
 /Users/lizifan/ASR/CSC5004/cloud-computing-infrastructures/kvstore/src/main/java/org/example/kvstore/StoreManager.java
 /Users/lizifan/ASR/CSC5004/cloud-computing-infrastructures/kvstore/src/main/java/org/example/kvstore/distribution/ConsistentHash.java
 /Users/lizifan/ASR/CSC5004/cloud-computing-infrastructures/kvstore/src/main/java/org/example/kvstore/cmd/Put.java
+/Users/lizifan/ASR/CSC5004/cloud-computing-infrastructures/kvstore/src/main/java/org/example/kvstore/cmd/Migrate.java
 /Users/lizifan/ASR/CSC5004/cloud-computing-infrastructures/kvstore/src/main/java/org/example/kvstore/distribution/Strategy.java
 /Users/lizifan/ASR/CSC5004/cloud-computing-infrastructures/kvstore/src/main/java/org/example/kvstore/cmd/Reply.java
 /Users/lizifan/ASR/CSC5004/cloud-computing-infrastructures/kvstore/src/main/java/org/example/kvstore/cmd/Command.java
 /Users/lizifan/ASR/CSC5004/cloud-computing-infrastructures/kvstore/src/main/java/org/example/kvstore/cmd/Get.java
 /Users/lizifan/ASR/CSC5004/cloud-computing-infrastructures/kvstore/src/main/java/org/example/kvstore/StoreImpl.java
+/Users/lizifan/ASR/CSC5004/cloud-computing-infrastructures/kvstore/src/main/java/org/example/kvstore/distribution/RoundRobin.java
 /Users/lizifan/ASR/CSC5004/cloud-computing-infrastructures/kvstore/src/main/java/org/example/kvstore/cmd/CommandFactory.java

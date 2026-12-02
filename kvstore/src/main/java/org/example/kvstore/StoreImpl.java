@@ -3,6 +3,7 @@ package org.example.kvstore;
 import org.example.kvstore.cmd.Command;
 import org.example.kvstore.cmd.CommandFactory;
 import org.example.kvstore.cmd.Get;
+import org.example.kvstore.cmd.Migrate;
 import org.example.kvstore.cmd.Put;
 import org.example.kvstore.cmd.Reply;
 import org.example.kvstore.distribution.ConsistentHash;
@@ -13,6 +14,7 @@ import org.jgroups.Message;
 import org.jgroups.ReceiverAdapter;
 import org.jgroups.View;
 
+import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.Callable;
 import java.util.concurrent.CompletableFuture;
@@ -53,7 +55,36 @@ public class StoreImpl<K,V> extends ReceiverAdapter implements Store<K,V>{
 
     @Override
     public void viewAccepted(View view) {
-        strategy = new ConsistentHash(view);
+        Strategy previous = strategy;
+        Strategy next = new ConsistentHash(view);
+        strategy = next;
+        if (previous != null) {
+            migrate(next);
+        }
+    }
+
+    /**
+     * Pushes to their new owner the pairs this node is no longer in charge of.
+     * Client accesses are assumed to be stopped during the migration.
+     */
+    private void migrate(Strategy next) {
+        Address self = channel.getAddress();
+        Map<Address,Map<K,V>> outgoing = new HashMap<>();
+        for (Map.Entry<K,V> e : data.entrySet()) {
+            Address owner = next.lookup(e.getKey());
+            if (!owner.equals(self)) {
+                outgoing.computeIfAbsent(owner, a -> new HashMap<>()).put(e.getKey(), e.getValue());
+            }
+        }
+        for (Map.Entry<Address,Map<K,V>> batch : outgoing.entrySet()) {
+            send(batch.getKey(), factory.newMigrateCmd(batch.getValue()));
+            data.keySet().removeAll(batch.getValue().keySet());
+        }
+    }
+
+    /** Number of pairs stored at this node. */
+    public int localSize() {
+        return data.size();
     }
 
     @Override
@@ -121,7 +152,9 @@ public class StoreImpl<K,V> extends ReceiverAdapter implements Store<K,V>{
 
         @Override
         public Void call() {
-            if (command instanceof Reply) {
+            if (command instanceof Migrate) {
+                data.putAll(((Migrate<K,V>) command).getEntries());
+            } else if (command instanceof Reply) {
                 pending.complete(command.getValue());
             } else {
                 V v = executeLocal(command);
