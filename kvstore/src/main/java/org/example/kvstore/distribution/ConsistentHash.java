@@ -28,20 +28,11 @@ public class ConsistentHash implements Strategy{
         if (ring.isEmpty()) {
             return null;
         }
-        Integer pos = ring.ceiling(spread(key.hashCode()));
+        Integer pos = ring.ceiling(key.hashCode());
         if (pos == null) {
             pos = ring.first();
         }
         return addresses.get(pos);
-    }
-
-    private static int spread(int h) {
-        h ^= (h >>> 16);
-        h *= 0x85ebca6b;
-        h ^= (h >>> 13);
-        h *= 0xc2b2ae35;
-        h ^= (h >>> 16);
-        return h;
     }
 
 }
